@@ -1,13 +1,15 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
+import authRoutes from "./routes/auth.routes.js";
+import feedbackRoutes from "./routes/feedbackRoutes.js";
 
 const app = express();
 
+
 app.use(cors());
-app.use(express.json());
+app.use(express.json()); 
 
-app.get("/health", (req, res) => {
-  res.json({ status: "Backend running" });
-});
+app.use("/api/auth", authRoutes);
+app.use("/api/feedback", feedbackRoutes);
 
-module.exports = app;
+export default app;
